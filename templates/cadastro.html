@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - ControlEquip</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>Cadastro ao ControlEquip</h2>
+        {{MENSAGEM_ERRO}}
+        <form method="POST" action="/cadastro">
+            <label>Usuário</label>
+            <input type="text" name="user" required placeholder="user">
+
+            <label>E-mail</label>
+            <input type="email" name="email" required placeholder="user@empresa.com">
+            
+            <label>Senha</label>
+            <input type="password" name="senha" required placeholder="••••••">
+
+            <label>Confirmar senha</label>
+            <input type="password" name="senha_confirm" required placeholder="••••••">
+            
+            <button type="submit">Cadastrar</button>
+            <a href="/login" class="btn btn-sec">Login</a>
+        </form>
+    </div>
+</body>
+</html>

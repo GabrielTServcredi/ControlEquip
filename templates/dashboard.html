@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel - ControlEquip</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="top-container">
+        <div class="card-status card-disp">
+            <span>Disponível</span>
+            <strong>{{TOTAL_DISPONIVEL}}</strong>
+        </div>
+        <div class="card-status card-uso">
+            <span>Em uso</span>
+            <strong>{{TOTAL_EM_USO}}</strong>
+        </div>
+        <div class="card-status card-manut">
+            <span>Em manutenção</span>
+            <strong>{{TOTAL_MANUTENCAO}}</strong>
+        </div>
+        <div class="card-status card-baix">
+            <span>Baixado</span>
+            <strong>{{TOTAL_BAIXADO}}</strong>
+        </div>
+    </div>
+
+    <br>
+    <div class="container">
+        <header>
+            <div>
+                <strong>Usuário:</strong> {{NOME_USUARIO}} | <strong>Perfil:</strong> {{PERFIL_USUARIO}}
+            </div>
+            <a href="/logout" class="btn btn-sec">Sair</a>
+        </header>
+
+        <div class="topo-lista">
+            <h2>Equipamentos Cadastrados</h2>
+            {{BOTOES_ADMIN}}
+        </div>
+
+        <!-- Barra de Busca e Filtros (Fase 4) -->
+        <form method="GET" action="/" class="filtros">
+            <input type="text" name="busca" placeholder="Buscar por nome ou patrimônio..." value="{{BUSCA}}">
+            
+            <select name="categoria">
+                <option value="">Todas Categorias</option>
+                <option value="Notebook" {{FILTRO_CAT_Notebook}}>Notebook</option>
+                <option value="Monitor" {{FILTRO_CAT_Monitor}}>Monitor</option>
+                <option value="Periférico" {{FILTRO_CAT_Periférico}}>Periférico</option>
+                <option value="Ferramenta" {{FILTRO_CAT_Ferramenta}}>Ferramenta</option>
+            </select>
+
+            <select name="status">
+                <option value="">Todos Status</option>
+                <option value="Disponível" {{FILTRO_ST_Disponível}}>Disponível</option>
+                <option value="Em uso" {{FILTRO_ST_Em uso}}>Em uso</option>
+                <option value="Em manutenção" {{FILTRO_ST_Em manutenção}}>Em manutenção</option>
+                <option value="Baixado" {{FILTRO_ST_Baixado}}>Baixado</option>
+            </select>
+
+            <button type="submit">Filtrar</button>
+            <a href="/" class="btn btn-sec">Limpar</a>
+            <a href="/csv" class="btn btn-sec">.CSV</a>
+        </form>
+
+        <div class="tabela-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patrimônio</th>
+                        <th>Equipamento</th>
+                        <th>Categoria</th>
+                        <th>Nº Série</th>
+                        <th>Status</th>
+                        <th>Responsável</th>
+                        <th>Aquisição</th>
+                        {{TH_ACOES}}
+                    </tr>
+                </thead>
+                <tbody>
+                    {{LINHAS_EQUIPAMENTOS}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

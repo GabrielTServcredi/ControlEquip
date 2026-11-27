@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>{{TITULO}} - ControlEquip</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 650px;">
+        <header>
+            <div>
+                <strong>Usuário:</strong> {{NOME_USUARIO}} | <strong>Perfil:</strong> {{PERFIL_USUARIO}}
+            </div>
+            <a href="/" class="btn btn-sec">Voltar</a>
+        </header>
+
+        <h2>{{TITULO}}</h2>
+
+        {{MENSAGEM_ERRO}}
+
+        <form method="POST" action="{{ACTION}}">
+            <input type="hidden" name="id" value="{{ID}}">
+
+            <label>Código de Patrimônio *</label>
+            <input type="text" name="patrimonio" value="{{PATRIMONIO}}" required placeholder="Ex: PAT-001">
+
+            <label>Nome do Equipamento *</label>
+            <input type="text" name="nome" value="{{NOME}}" required placeholder="Ex: Notebook Dell Latitude">
+
+            <label>Categoria *</label>
+            <select name="categoria" required>
+                <option value="Notebook" {{CAT_Notebook}}>Notebook</option>
+                <option value="Monitor" {{CAT_Monitor}}>Monitor</option>
+                <option value="Periférico" {{CAT_Periférico}}>Periférico</option>
+                <option value="Ferramenta" {{CAT_Ferramenta}}>Ferramenta</option>
+            </select>
+
+            <label>Número de Série</label>
+            <input type="text" name="numero_serie" value="{{NUMERO_SERIE}}">
+
+            <label>Status *</label>
+            <select name="status" required>
+                <option value="Disponível" {{ST_Disponível}}>Disponível</option>
+                <option value="Em uso" {{ST_Em uso}}>Em uso</option>
+                <option value="Em manutenção" {{ST_Em manutenção}}>Em manutenção</option>
+                <option value="Baixado" {{ST_Baixado}}>Baixado</option>
+            </select>
+
+            <label>Responsável Atual</label>
+            <input type="text" name="responsavel" value="{{RESPONSAVEL}}" placeholder="Opcional">
+
+            <label>Data de Aquisição</label>
+            <input type="date" name="data_aquisicao" value="{{DATA_AQUISICAO}}">
+
+            <label>Observações</label>
+            <input type="text" name="observacoes" value="{{OBSERVACOES}}">
+
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button type="submit">Salvar Equipamento</button>
+                <a href="/" class="btn btn-sec">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

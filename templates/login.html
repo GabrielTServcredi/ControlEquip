@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - ControlEquip</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>Acesso ao ControlEquip</h2>
+        {{MENSAGEM_ERRO}}
+        <form method="POST" action="/login">
+            <label>E-mail</label>
+            <input type="email" name="email" required placeholder="admin@empresa.com">
+            
+            <label>Senha</label>
+            <input type="password" name="senha" required placeholder="••••••">
+            
+            <button type="submit">Entrar</button>
+            <a href="/cadastro" class="btn btn-sec">Cadastro</a>
+        </form>
+    </div>
+</body>
+</html>
