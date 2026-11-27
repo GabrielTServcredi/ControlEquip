@@ -49,8 +49,8 @@ button, .btn {
     background: #64748b;
     padding: 7px 15px 10px 15px;
 }
-.btn-danger { background: #dc2626; }
 .btn-sm { padding: 5px 10px; font-size: 0.85rem; }
+.btn-danger { background: #dc2626; padding-top: 7px; }
 .botoes-admin-container { display: flex; gap: 10px; align-items: center;}
 .erro {
     background: #fee2e2;
@@ -100,7 +100,7 @@ th, td {
 
 th { background: #f8fafc; color: #334155; }
 .obs { color: #64748b; }
-.acoes { white-space: nowrap; }
+.acoes { display: flex; align-items: center; gap: 5px;}
 
 .badge {
     padding: 4px 8px;
