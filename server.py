@@ -185,6 +185,8 @@ class AlmoxarifadoHandler(BaseHTTPRequestHandler):
                             .replace("{{TH_ACOES}}", th_acoes)
                             .replace("{{LINHAS_EQUIPAMENTOS}}", linhas_html)
                             .replace("{{BUSCA}}", busca)
+                            .replace("{{CATEGORIA}}", categoria)
+                            .replace("{{STATUS}}", status)
                             .replace("{{TOTAL_DISPONIVEL}}", str(totais["Disponível"]))
                             .replace("{{TOTAL_EM_USO}}", str(totais["Em uso"]))
                             .replace("{{TOTAL_MANUTENCAO}}", str(totais["Em manutenção"]))
